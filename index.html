@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graph Representation · Christmas Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <ul class="lights" id="lights" aria-hidden="true"></ul>
+
+  <header class="hero">
+    <h1><span class="tree">🎄</span> Graph Representation <span class="tree">🎄</span></h1>
+    <p class="tagline">Fill in an <b>adjacency matrix</b> or an <b>adjacency list</b> — watch your graph light up like a Christmas tree and get the code for it.</p>
+  </header>
+
+  <section class="card toolbar">
+    <div class="ctrl">
+      <label>Vertices</label>
+      <div class="stepper">
+        <button id="n-dec" aria-label="Remove a vertex">−</button>
+        <span id="n-val">5</span>
+        <button id="n-inc" aria-label="Add a vertex">+</button>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label>Labels</label>
+      <div class="seg" id="label-mode">
+        <button data-v="letters" class="active">A, B, C</button>
+        <button data-v="numbers">0, 1, 2</button>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label>Graph type</label>
+      <div class="seg" id="dir-mode">
+        <button data-v="0" class="active">Undirected</button>
+        <button data-v="1">Directed</button>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label>Edges</label>
+      <div class="seg" id="w-mode">
+        <button data-v="0" class="active">Unweighted</button>
+        <button data-v="1">Weighted</button>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label>Quick fill</label>
+      <div class="btns">
+        <button id="p-sample">🎁 Sample</button>
+        <button id="p-random">🎲 Random</button>
+        <button id="p-clear">🧹 Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="grid">
+    <section class="card input-card">
+      <div class="card-head">
+        <h2>❄ Input</h2>
+        <div class="tabs" id="input-tabs">
+          <button data-t="matrix" class="active">Adjacency Matrix</button>
+          <button data-t="list">Adjacency List</button>
+        </div>
+      </div>
+
+      <div id="matrix-pane" class="pane">
+        <p class="hint" id="matrix-hint"></p>
+        <div id="matrix-wrap" class="matrix-wrap"></div>
+      </div>
+
+      <div id="list-pane" class="pane hidden">
+        <p class="hint" id="list-hint"></p>
+        <div id="list-wrap" class="list-wrap"></div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="card graph-card">
+      <div class="card-head">
+        <h2>⭐ Visualization</h2>
+        <button id="re-layout" class="ghost">↺ Re-arrange</button>
+      </div>
+      <svg id="graph" viewBox="0 0 600 450" role="img" aria-label="Graph visualization"></svg>
+      <p class="hint small">Drag the ornaments to move them around.</p>
+    </section>
+  </main>
+
+  <section class="card code-card">
+    <div class="card-head">
+      <h2>🎁 Code</h2>
+      <div class="tabs" id="lang-tabs">
+        <button data-l="python" class="active">Python</button>
+        <button data-l="cpp">C++</button>
+        <button data-l="java">Java</button>
+        <button data-l="js">JavaScript</button>
+      </div>
+      <div class="code-actions">
+        <button id="copy">📋 Copy</button>
+        <button id="download">⬇ Download</button>
+      </div>
+    </div>
+    <pre class="code"><code id="code"></code></pre>
+  </section>
+
+  <footer>Made with ❤ &amp; ❄ — Merry Christmas and happy graphing!</footer>
+  <div id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
