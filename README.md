@@ -10,13 +10,26 @@ An interactive website for learning graph representations. Fill in an **adjacenc
 
 | Option | Choices |
 | --- | --- |
-| Vertices | 1 – 12 |
+| Vertices | 1 – 20 |
 | Labels | Letters (`A, B, C…`) or numbers (`0, 1, 2…`) |
 | Graph type | Undirected (matrix mirrors automatically) or directed |
 | Edges | Unweighted (`0/1`) or weighted |
 | Quick fill | Sample graph, random graph, clear |
 
 The matrix and the list stay in sync — edit either one and the other updates.
+
+### 🔔 Graph operations
+
+After filling in the matrix or list, change the graph step by step with:
+
+| Operation | What it does |
+| --- | --- |
+| `add_vertex(v)` | Adds a new vertex with no edges |
+| `add_edge(u, v[, w])` | Adds an edge (mirrored for undirected graphs) |
+| `remove_edge(u, v)` | Removes an edge |
+| `remove_vertex(v)` | Removes a vertex and every edge touching it |
+
+Every operation you use is added to the code: the code builds your original graph, defines only the operation functions you used, and then calls them in order — so running the program produces the same final graph you see on screen. A **History** panel lists the operations, with **Undo** and **Undo all**. Editing the matrix or list directly merges the operations into the graph.
 
 ### Adjacency list input format
 

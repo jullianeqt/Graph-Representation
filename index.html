@@ -91,6 +91,59 @@
     </section>
   </main>
 
+  <section class="card ops-card">
+    <div class="card-head">
+      <h2>🔔 Graph Operations</h2>
+      <p class="hint inline">Change the graph step by step — every operation you use is added to the code below.</p>
+    </div>
+    <div class="ops-layout">
+      <div class="ops-grid">
+        <form class="op add" id="op-add-vertex">
+          <div class="op-name">add_vertex</div>
+          <div class="op-fields">
+            <input id="av-name" maxlength="3" autocomplete="off" spellcheck="false" aria-label="New vertex name" />
+            <button type="submit">＋ Add vertex</button>
+          </div>
+        </form>
+        <form class="op add" id="op-add-edge">
+          <div class="op-name">add_edge</div>
+          <div class="op-fields">
+            <select id="ae-from" aria-label="Edge from"></select>
+            <span id="ae-arrow" class="op-arrow">—</span>
+            <select id="ae-to" aria-label="Edge to"></select>
+            <input id="ae-w" type="number" step="any" value="1" class="w-in" aria-label="Edge weight" title="Weight" />
+            <button type="submit">＋ Add edge</button>
+          </div>
+        </form>
+        <form class="op rem" id="op-remove-edge">
+          <div class="op-name">remove_edge</div>
+          <div class="op-fields">
+            <select id="re-edge" aria-label="Edge to remove"></select>
+            <button type="submit">－ Remove edge</button>
+          </div>
+        </form>
+        <form class="op rem" id="op-remove-vertex">
+          <div class="op-name">remove_vertex</div>
+          <div class="op-fields">
+            <select id="rv-name" aria-label="Vertex to remove"></select>
+            <button type="submit">－ Remove vertex</button>
+          </div>
+        </form>
+      </div>
+      <div class="ops-log">
+        <div class="log-head">
+          <h3>📜 History</h3>
+          <div class="log-actions">
+            <button id="op-undo" type="button">↶ Undo</button>
+            <button id="op-reset" type="button">⟲ Undo all</button>
+          </div>
+        </div>
+        <ol id="op-log"></ol>
+        <p class="hint small">Editing the matrix or list directly merges these operations into the graph.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="card code-card">
     <div class="card-head">
       <h2>🎁 Code</h2>
