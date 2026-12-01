@@ -93,6 +93,23 @@ function layout() {
   });
 }
 
+// Last known position of each vertex by name (so Undo puts vertices back where they were).
+const posMemory = {};
+
+// The open spot farthest from every existing vertex (ties go to the one nearer the centre).
+function freeSpot(taken = state.pos) {
+  const pts = taken.filter(Boolean);
+  if (!pts.length) return { x: CX, y: CY };
+  let best = null, bestScore = -Infinity;
+  for (let x = 50; x <= VW - 50; x += 25)
+    for (let y = 60; y <= VH - 45; y += 25) {
+      const d = Math.min(...pts.map((p) => Math.hypot(p.x - x, p.y - y)));
+      const score = Math.min(d, 140) - Math.hypot(x - CX, y - CY) * 0.05;
+      if (score > bestScore) { bestScore = score; best = { x, y }; }
+    }
+  return best;
+}
+
 let toastTimer;
 function toast(msg) {
   const t = $('#toast');
@@ -108,6 +125,7 @@ function addVertexRaw(name) {
   state.M.forEach((r) => r.push(0));
   state.n = state.names.length;
   state.M.push(Array(state.n).fill(0));
+  state.pos.push(freeSpot());   // existing vertices stay where they are
 }
 
 function removeVertexRaw(k) {
@@ -139,7 +157,6 @@ function runOp(op) {
   if (!state.ops.length) state.base = snapshot();
   state.ops.push(op);
   applyOp(op);
-  if (op.type === 'add_vertex') layout();
   state.flash = new Set(op.type === 'add_vertex' ? [op.v] : op.type === 'add_edge' ? [op.u, op.v] : []);
   refresh();
   state.flash = new Set();
@@ -149,7 +166,10 @@ function replayOps() {
   restore(state.base);
   state.ops.forEach(applyOp);
   if (!state.ops.length) state.base = null;
-  layout();
+  // put every vertex back at its remembered position
+  const pos = state.names.map((nm) => (posMemory[nm] ? { ...posMemory[nm] } : null));
+  pos.forEach((p, i) => { if (!p) pos[i] = freeSpot(pos); });
+  state.pos = pos;
   refresh();
 }
 
@@ -167,7 +187,6 @@ function setN(n) {
   commitOps();
   while (state.n < n) addVertexRaw(nextName());
   while (state.n > n) removeVertexRaw(state.n - 1);
-  layout();
   refresh();
 }
 
@@ -296,6 +315,7 @@ const ORN = [
 
 function renderGraph() {
   const { n, M, pos, directed, weighted } = state;
+  state.names.forEach((nm, i) => { if (pos[i]) posMemory[nm] = { ...pos[i] }; });
   let defs = '<defs>';
   ORN.forEach((c, k) => {
     defs += `<radialGradient id="orn${k}" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#fff" stop-opacity=".85"/><stop offset="20%" stop-color="${c[0]}"/><stop offset="100%" stop-color="${c[1]}"/></radialGradient>`;
